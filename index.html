@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blokees OFC Store</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+header {
+    background-color: #f0792f;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header img {
+    margin: 10px 0;
+    width: 120px;
+}
+
+/* NAVBAR */
+.navbar {
+    background-color: #ff9148;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* LINK */
+.navbar a, .dropbtn {
+    color: white;
+    padding: 10px 12px;
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.navbar a:hover, .dropbtn:hover {
+    color: black;
+}
+
+/* SEARCH */
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.search-box input {
+    padding: 5px;
+}
+
+.search-box button {
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+/* CART */
+.cart {
+    background: white;
+    color: black;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* DROPDOWN */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: white;
+    min-width: 200px;
+    top: 40px;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+.dropdown-content a {
+    display: block;
+    color: black;
+    padding: 10px;
+}
+
+.dropdown-content a:hover {
+    background-color: #ddd;
+}
+
+.dropdown.active .dropdown-content {
+    display: block;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>Blokees OFC Store</h1>
+
+    <!-- GAMBAR (TIDAK DIHAPUS) -->
+    <img src="https://cdn1.sgliteasset.com/KidsHeaven/images/brand/brand-14937/fSXoQ9dw6676521f85ea0_1719030303.png" style="width: 185px;" alt="Logo Blokees OFC Store">
+
+    <p>Figure Open For Check Terpercaya</p>
+</header>
+
+<div class="navbar">
+
+    <div class="dropdown">
+        <button class="dropbtn">Shop</button>
+        <div class="dropdown-content">
+            <a href="#">Blokee Promo</a>
+            <a href="#">Blokee Voucher</a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <button class="dropbtn">Diskon</button>
+        <div class="dropdown-content">
+            <a href="#">Diskon Harian</a>
+            <a href="#">Flash Sale</a>
+        </div>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="search-box">
+        <input type="text" placeholder="Cari produk...">
+        <button>Cari</button>
+    </div>
+
+    <!-- KERANJANG -->
+    <div class="cart">
+        🛒 Keranjang
+    </div>
+
+    <div class="dropdown">
+        <button class="dropbtn">Informasi</button>
+        <div class="dropdown-content">
+            <a href="#">Tentang Kami</a>
+            <a href="#">Kebijakan</a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <button class="dropbtn">Lokasi</button>
+        <div class="dropdown-content">
+            <a href="#">Online</a>
+            <a href="#">Offline</a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <button class="dropbtn">Release</button>
+        <div class="dropdown-content">
+            <a href="#">Terbaru</a>
+            <a href="#">Populer</a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <button class="dropbtn">Kontak</button>
+        <div class="dropdown-content">
+            <a href="#">WhatsApp</a>
+            <a href="#">Email</a>
+        </div>
+    </div>
+
+</div>
+
+<script>
+document.querySelectorAll('.dropbtn').forEach(button => {
+    button.addEventListener('click', function(e) {
+        e.stopPropagation();
+
+        let dropdown = this.parentElement;
+
+        document.querySelectorAll('.dropdown').forEach(item => {
+            if (item !== dropdown) {
+                item.classList.remove('active');
+            }
+        });
+
+        dropdown.classList.toggle('active');
+    });
+});
+
+document.addEventListener('click', function() {
+    document.querySelectorAll('.dropdown').forEach(item => {
+        item.classList.remove('active');
+    });
+});
+</script>
+
+</body>
+</html>
